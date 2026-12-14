@@ -358,7 +358,7 @@
     }
 
     /* ==========================================================================
-       7. 梅花國小繪畫班 5 張作品輪播牆 (Carousel Wall)
+       7. 梅花國小繪畫班 16 張作品輪播牆 (Carousel Wall)
        ========================================================================== */
     .carousel-wrapper {
       position: relative;
@@ -621,18 +621,18 @@
     </div>
   </section>
 
-  <!-- 6. 過去一年成果展示區（梅花國小繪畫班 5 張作品輪播牆） -->
+  <!-- 6. 過去一年成果展示區（梅花國小繪畫班 16 張作品輪播牆） -->
   <section id="past-achievements">
     <div class="container">
-      <h2 class="section-title">過去一年愛心成果｜梅花國小繪畫專班</h2>
-      <p class="section-subtitle">感謝同仁過去一年的支持，讓偏鄉孩子的藝術天賦得以綻放（共 5 幅作品）</p>
+      <h2 class="section-title">過去一年度愛心成果｜梅花國小繪畫專班</h2>
+      <p class="section-subtitle">感謝同仁過去一年度的支持，讓偏鄉孩子的藝術天賦得以綻放</p>
 
       <div class="carousel-wrapper" aria-label="梅花國小繪畫作品輪播牆">
         <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="上一張">❮</button>
 
         <div class="carousel-viewport" id="carousel-viewport">
           <div class="carousel-track" id="carousel-track">
-            <!-- 由 JS 依 CAMPAIGN_CONFIG.artworks 動態渲染 5 張作品 -->
+            <!-- 由 JS 依 CAMPAIGN_CONFIG.artworks 動態渲染 16 張作品 -->
           </div>
         </div>
 
@@ -716,34 +716,85 @@
       ],
       artworks: [
         {
-          title: "《山林裡的守護者》",
-          desc: "四年級 黃同學｜以鮮豔色彩描繪家鄉部落與自然生態和諧共存的畫面。",
+          title: "弘塑人文",
+          desc: "弘塑 X 世界展望會［梅花國小繪畫班］作品",
           img: "./assets/art-1.png",
           fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-1.png"
         },
         {
-          title: "《夢想飛行船》",
-          desc: "五年級 陳同學｜透過畫筆表達對未來的憧憬與勇敢追夢的希望。",
+          title: "梅花國小 / 二年級<br>吳芊涵 著",
           img: "./assets/art-2.png",
           fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-2.png"
         },
         {
-          title: "《豐收的季節》",
-          desc: "六年級 林同學｜記錄部落傳統祭典與家人團聚的溫暖時刻。",
+          title: "梅花國小 / 三年級<br>朵優翡束 著",
           img: "./assets/art-3.png",
           fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-3.png"
         },
         {
-          title: "《彩虹下的家園》",
-          desc: "三年級 張同學｜用明亮筆觸畫出雨後山谷與家人相伴的溫暖日常。",
+          title: "梅花國小 / 三年級<br>沙拉芭瓮 著",
           img: "./assets/art-4.png",
           fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-4.png"
         },
         {
-          title: "《奔向未來的腳步》",
-          desc: "六年級 曾同學｜描繪勇敢向前邁進、充滿希望與活力的成長旅程。",
+          title: "梅花國小 / 三年級<br>鐘欣儀 著",
           img: "./assets/art-5.png",
           fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-5.png"
+        },
+        {
+          title: "梅花國小 / 五年級<br>王子萱 著",
+          img: "./assets/art-6.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-6.png"
+        },
+        {
+          title: "梅花國小 / 四年級<br>范凱恩 著",
+          img: "./assets/art-7.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-7.png"
+        },
+        {
+          title: "梅花國小 / 四年級<br>范晨熙 著",
+          img: "./assets/art-8.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-8.png"
+        },
+        {
+          title: "梅花國小 / 四年級<br>江珉萱 著",
+          img: "./assets/art-9.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-9.png"
+        },
+        {
+          title: "梅花國小 / 六年級<br>鐘耀霆 著",
+          img: "./assets/art-10.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-10.png"
+        },
+        {
+          title: "梅花國小 / 五年級<br>黃昱綺 著",
+          img: "./assets/art-11.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-11.png"
+        },
+        {
+          title: "梅花國小 / 五年級<br>彭巧妍 著",
+          img: "./assets/art-12.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-12.png"
+        },
+        {
+          title: "梅花國小 / 四年級<br>劉泯宏 著",
+          img: "./assets/art-13.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-13.png"
+        },
+        {
+          title: "梅花國小 / 四年級<br>彭祈允 著",
+          img: "./assets/art-14.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-14.png"
+        },
+        {
+          title: "梅花國小 / 六年級<br>古晨恩 著",
+          img: "./assets/art-15.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-15.png"
+        },
+        {
+          title: "梅花國小 / 六年級<br>古伍 著",
+          img: "./assets/art-16.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-16.png"
         }
       ]
     };
@@ -828,7 +879,7 @@
       }).join("");
     }
 
-    // 4. 渲染 5 張作品輪播牆與切換控制
+    // 4. 渲染 16 張作品輪播牆與切換控制
     function initCarousel() {
       const track = document.getElementById("carousel-track");
       const dotsContainer = document.getElementById("carousel-dots");
@@ -846,7 +897,7 @@
           />
           <div class="art-caption">
             <h4>${art.title}</h4>
-            <p>${art.desc}</p>
+            ${idx === 0 && art.desc ? `<p>${art.desc}</p>` : ""}
           </div>
         </article>
       `).join("");
