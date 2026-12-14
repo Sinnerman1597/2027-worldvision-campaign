@@ -361,19 +361,32 @@
     }
 
     /* ==========================================================================
-       8. 梅花國小繪畫班成果展示區 (Gallery)
+       8. 梅花國小繪畫班 5 張作品輪播牆 (Carousel Wall)
        ========================================================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      border-radius: var(--radius);
+    }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.35s ease;
     }
     .art-card {
+      flex: 0 0 calc((100% - 40px) / 3); /* 桌機一次顯示 3 張 */
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
     }
     .art-card img {
       width: 100%;
@@ -381,9 +394,82 @@
       object-fit: cover;
       background: #f1f5f9;
     }
-    .art-caption { padding: 16px; }
-    .art-caption h4 { font-size: 1.05rem; margin-bottom: 6px; }
-    .art-caption p { font-size: 0.88rem; color: var(--text-muted); }
+    .art-caption {
+      padding: 16px;
+      flex: 1;
+    }
+    .art-caption h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .art-caption p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .carousel-btn {
+      position: relative;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .carousel-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .carousel-btn.prev { margin-right: 10px; }
+    .carousel-btn.next { margin-left: 10px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 900px) {
+      .art-card {
+        flex: 0 0 calc((100% - 20px) / 2); /* 平板一次顯示 2 張 */
+      }
+    }
+    @media (max-width: 600px) {
+      .carousel-track { gap: 0; }
+      .art-card {
+        flex: 0 0 100%; /* 手機一次顯示 1 張 */
+      }
+      .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+      }
+      .carousel-btn.prev { margin-right: 6px; }
+      .carousel-btn.next { margin-left: 6px; }
+    }
 
     /* ==========================================================================
        9. 底部注意事項與聯絡方式 (Footer & Notices)
@@ -594,35 +680,25 @@
     </div>
   </section>
 
-  <!-- 7. 過去一年成果展示區（梅花國小繪畫班成果作品） -->
+  <!-- 7. 過去一年成果展示區（梅花國小繪畫班 5 張作品輪播牆） -->
   <section id="past-achievements">
     <div class="container">
       <h2 class="section-title">過去一年愛心成果｜梅花國小繪畫專班</h2>
-      <p class="section-subtitle">感謝同仁過去一年的支持，讓偏鄉孩子的藝術天賦得以綻放</p>
+      <p class="section-subtitle">感謝同仁過去一年的支持，讓偏鄉孩子的藝術天賦得以綻放（共 5 幅作品）</p>
 
-      <div class="gallery-grid">
-        <article class="art-card">
-          <img src="https://placehold.co/400x260/f1f5f9/475569?text=%E6%A2%85%E8%8A%B1%E5%9C%8B%E5%B0%8F%E4%BD%9C%E5%93%81+01" alt="梅花國小繪畫作品1" />
-          <div class="art-caption">
-            <h4>《山林裡的守護者》</h4>
-            <p>四年級 黃同學｜以鮮豔色彩描繪家鄉部落與自然生態和諧共存的畫面。</p>
+      <div class="carousel-wrapper" aria-label="梅花國小繪畫作品輪播牆">
+        <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="上一張">❮</button>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <!-- 由 JS 依 CAMPAIGN_CONFIG.artworks 動態渲染 5 張作品 -->
           </div>
-        </article>
-        <article class="art-card">
-          <img src="https://placehold.co/400x260/f1f5f9/475569?text=%E6%A2%85%E8%8A%B1%E5%9C%8B%E5%B0%8F%E4%BD%9C%E5%93%81+02" alt="梅花國小繪畫作品2" />
-          <div class="art-caption">
-            <h4>《夢想飛行船》</h4>
-            <p>五年級 陳同學｜透過畫筆表達對未來的憧憬與勇敢追夢的希望。</p>
-          </div>
-        </article>
-        <article class="art-card">
-          <img src="https://placehold.co/400x260/f1f5f9/475569?text=%E6%A2%85%E8%8A%B1%E5%9C%8B%E5%B0%8F%E4%BD%9C%E5%93%81+03" alt="梅花國小繪畫作品3" />
-          <div class="art-caption">
-            <h4>《豐收的季節》</h4>
-            <p>六年級 林同學｜記錄部落傳統祭典與家人團聚的溫暖時刻。</p>
-          </div>
-        </article>
+        </div>
+
+        <button type="button" class="carousel-btn next" id="carousel-next" aria-label="下一張">❯</button>
       </div>
+
+      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="輪播分頁"></div>
     </div>
   </section>
 
@@ -647,7 +723,7 @@
   </footer>
 
   <!-- ==========================================================================
-       Vanilla JS 模組化邏輯區（日期檢查、數據渲染、自動門檻解鎖）
+       Vanilla JS 模組化邏輯區（日期檢查、數據渲染、自動門檻解鎖、作品輪播牆）
        ========================================================================== -->
   <script>
     /**
@@ -694,6 +770,38 @@
           // 請將印花樂聯名禮盒圖片放入 ./assets/prize-3.png
           img: "./assets/prize-3.png",
           fallbackImg: "https://placehold.co/300x200/ffe4e6/9f1239?text=%E5%8D%B0%E8%8A%B1%E6%A8%82%C3%97Maktar%E7%A6%AE%E7%9B%92"
+        }
+      ],
+      artworks: [
+        {
+          title: "《山林裡的守護者》",
+          desc: "四年級 黃同學｜以鮮豔色彩描繪家鄉部落與自然生態和諧共存的畫面。",
+          img: "./assets/art-1.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-1.png"
+        },
+        {
+          title: "《夢想飛行船》",
+          desc: "五年級 陳同學｜透過畫筆表達對未來的憧憬與勇敢追夢的希望。",
+          img: "./assets/art-2.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-2.png"
+        },
+        {
+          title: "《豐收的季節》",
+          desc: "六年級 林同學｜記錄部落傳統祭典與家人團聚的溫暖時刻。",
+          img: "./assets/art-3.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-3.png"
+        },
+        {
+          title: "《彩虹下的家園》",
+          desc: "三年級 張同學｜用明亮筆觸畫出雨後山谷與家人相伴的溫暖日常。",
+          img: "./assets/art-4.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-4.png"
+        },
+        {
+          title: "《奔向未來的腳步》",
+          desc: "六年級 曾同學｜描繪勇敢向前邁進、充滿希望與活力的成長旅程。",
+          img: "./assets/art-5.png",
+          fallbackImg: "https://placehold.co/400x260/f1f5f9/475569?text=art-5.png"
         }
       ]
     };
@@ -763,11 +871,93 @@
       }).join("");
     }
 
+    // 4. 渲染 5 張作品輪播牆與切換控制
+    function initCarousel() {
+      const track = document.getElementById("carousel-track");
+      const dotsContainer = document.getElementById("carousel-dots");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+
+      if (!track || !Array.isArray(CAMPAIGN_CONFIG.artworks)) return;
+
+      track.innerHTML = CAMPAIGN_CONFIG.artworks.map((art, idx) => `
+        <article class="art-card">
+          <img
+            src="${art.img}"
+            onerror="this.onerror=null;this.src='${art.fallbackImg}';"
+            alt="梅花國小繪畫作品 ${idx + 1}：${art.title}"
+          />
+          <div class="art-caption">
+            <h4>${art.title}</h4>
+            <p>${art.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      let currentIndex = 0;
+
+      function getVisibleCount() {
+        if (window.innerWidth <= 600) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, CAMPAIGN_CONFIG.artworks.length - getVisibleCount());
+      }
+
+      function updateCarousel() {
+        const visibleCount = getVisibleCount();
+        const maxIndex = getMaxIndex();
+        if (currentIndex > maxIndex) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = maxIndex;
+
+        const firstCard = track.querySelector(".art-card");
+        if (!firstCard) return;
+
+        const gap = visibleCount === 1 ? 0 : 20;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        const offset = currentIndex * (cardWidth + gap);
+        track.style.transform = `translateX(-${offset}px)`;
+
+        const dotCount = maxIndex + 1;
+        dotsContainer.innerHTML = Array.from({ length: dotCount }, (_, i) => `
+          <button
+            type="button"
+            class="carousel-dot ${i === currentIndex ? "active" : ""}"
+            aria-label="第 ${i + 1} 組作品"
+            data-index="${i}"
+          ></button>
+        `).join("");
+
+        dotsContainer.querySelectorAll(".carousel-dot").forEach(dot => {
+          dot.addEventListener("click", () => {
+            currentIndex = Number(dot.dataset.index);
+            updateCarousel();
+          });
+        });
+      }
+
+      prevBtn.addEventListener("click", () => {
+        currentIndex = currentIndex <= 0 ? getMaxIndex() : currentIndex - 1;
+        updateCarousel();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = currentIndex >= getMaxIndex() ? 0 : currentIndex + 1;
+        updateCarousel();
+      });
+
+      window.addEventListener("resize", updateCarousel);
+      updateCarousel();
+    }
+
     // 初始化執行
     document.addEventListener("DOMContentLoaded", () => {
       checkCampaignExpiration();
       renderStats();
       renderPrizes();
+      initCarousel();
 
       // 測試按鈕：預覽「全部解鎖」與「依實際金額解鎖」切換
       let previewAll = false;
