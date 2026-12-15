@@ -255,11 +255,10 @@
       flex-direction: column;
       transition: all 0.3s ease;
     }
-    /* 未解鎖狀態：半透明 + 灰階 */
-    .prize-card.locked .prize-img-box img,
+    /* 未解鎖時僅顯示門檻與狀態，獎品內容達標後才呈現 */
+    .prize-card.locked .prize-img-box,
     .prize-card.locked .prize-info {
-      opacity: 0.42;
-      filter: grayscale(65%);
+      display: none;
     }
     /* 已解鎖狀態：清晰全彩 */
     .prize-card.unlocked {
@@ -566,16 +565,16 @@
     </div>
   </div>
 
-  <!-- 3. 總經理勉勵影片嵌入區 -->
+  <!-- 3. 主管勉勵影片嵌入區 -->
   <section id="gm-video">
     <div class="container">
-      <h2 class="section-title">總經理愛心勉勵</h2>
+      <h2 class="section-title">主管愛心勉勵</h2>
       <p class="section-subtitle">邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量</p>
       <div class="video-wrapper">
         <!-- 請將 src 替換為 YouTube 嵌入連結或公司內部影片路徑 -->
         <iframe
           src="https://youtu.be/hKZSiZrTs-E"
-          title="總經理勉勵影片"
+          title="主管勉勵影片"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
@@ -674,14 +673,14 @@
        ========================================================================== -->
   <script>
     /**
-     * [設定區] 未來更新 Excel 數據時，僅需修改 stats 內的數字，
-     * 獎品解鎖狀態會自動根據 totalDonation 是否達到 threshold 門檻進行切換。
+     * [設定區] 更新活動數據時，修改 stats 內的累積數字，
+     * 獎品會依 totalDonation 是否達到 threshold 門檻解鎖。
      */
     const CAMPAIGN_CONFIG = {
       endDate: "2027-01-08T23:59:59", // 活動截止時間：2027/1/8 (五)
       stats: {
-        totalDonation: 56500,         // 目前模擬累積捐款金額（達 $30,000 與 $50,000 門檻，未達 $80,000）
-        totalKm: 4280,                // 累積健走公里數（每 1 公里公司捐 NT$ 1）
+        totalDonation: 0,             // 累積捐款金額
+        totalKm: 0,                   // 累積健走公里數（每 1 公里公司捐 NT$ 1）
         donationTarget: 80000,
         kmTarget: 30000
       },
@@ -844,15 +843,13 @@
       document.getElementById("km-progress-marker").style.left = `${kmProgress}%`;
     }
 
-    // 3. 渲染抽獎獎品卡片（依據 totalDonation 是否達 threshold 自動切換半透明與清晰解鎖）
-    function renderPrizes(forceUnlockAll = null) {
+    // 3. 渲染抽獎獎品卡片（依據 totalDonation 是否達 threshold 解鎖）
+    function renderPrizes() {
       const grid = document.getElementById("prizes-grid");
       const currentTotal = CAMPAIGN_CONFIG.stats.totalDonation;
 
       grid.innerHTML = CAMPAIGN_CONFIG.prizes.map(prize => {
-        const isUnlocked = forceUnlockAll !== null
-          ? forceUnlockAll
-          : currentTotal >= prize.threshold;
+        const isUnlocked = currentTotal >= prize.threshold;
 
         return `
           <div class="prize-card tier-${prize.tier} ${isUnlocked ? "unlocked" : "locked"}">
@@ -972,19 +969,6 @@
       renderStats();
       renderPrizes();
       initCarousel();
-
-      // 測試按鈕：預覽「全部解鎖」與「依實際金額解鎖」切換
-      let previewAll = false;
-      const toggleBtn = document.getElementById("toggle-unlock-btn");
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
-          previewAll = !previewAll;
-          renderPrizes(previewAll ? true : null);
-          toggleBtn.textContent = previewAll
-            ? "[預覽測試] 恢復依實際捐款金額判定"
-            : "[預覽測試] 切換全部獎品解鎖狀態";
-        });
-      }
     });
   </script>
 </body>
