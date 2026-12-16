@@ -255,10 +255,14 @@
       flex-direction: column;
       transition: all 0.3s ease;
     }
-    /* 未解鎖時僅顯示門檻與狀態，獎品內容達標後才呈現 */
-    .prize-card.locked .prize-img-box,
-    .prize-card.locked .prize-info {
-      display: none;
+    /* 未解鎖獎品保留圖片與文字說明；僅圖片呈現半透明 */
+    .prize-card.locked .prize-img-box img {
+      opacity: 0.45;
+    }
+    .prize-card.locked .prize-info,
+    .prize-card.locked .prize-info * {
+      opacity: 1;
+      filter: none;
     }
     /* 已解鎖狀態：清晰全彩 */
     .prize-card.unlocked {
@@ -608,7 +612,9 @@
           <ul class="track-list">
             <li><strong>邀請全體同仁用腳步體會偏鄉學童的求學日常，每步行1公里，公司就捐出新台幣1元。</li>
             <li><strong>3萬公里挑戰：</strong>全體員工共同挑戰3萬公里，達成目標，公司額外加碼捐款2萬元！(公司最高捐款總金額5萬元)</li>
-            <li><strong>登錄方式：</strong>使用運動APP「STRAVA」或手機內建健康資訊，每週五回傳當週步行+跑步距離截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。</li>
+            <li><strong>登錄方式：</strong>使用運動APP「STRAVA」或手機內建健康資訊，每週五回傳當週步行+跑步距離里程截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。</li>
+            <!-- 後續請將 href 填入公開可存取的 PDF 網址；例如 "./assets/APP操作手冊.pdf" -->
+            <li><strong>APP 操作手冊：</strong><a href="./assets/操作手冊.pdf" target="_blank" rel="noopener noreferrer">點擊查看操作手冊</a></li>
           </ul>
         </div>
       </div>
