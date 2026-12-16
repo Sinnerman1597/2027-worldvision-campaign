@@ -235,6 +235,25 @@
       width: 100%; height: 100%;
       object-fit: contain;
     }
+    .video-play-button {
+      position: absolute;
+      z-index: 1;
+      top: 50%; left: 50%;
+      display: grid;
+      width: 76px; height: 76px;
+      padding-left: 5px;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+    .video-play-button:hover { background: rgba(15, 23, 42, 0.95); }
+    .video-play-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .video-play-button[hidden] { display: none; }
 
     /* ==========================================================================
        5. 雙軌公益遊戲機制 (Dual-Track Mechanism)
@@ -614,8 +633,10 @@
       <div class="video-wrapper">
         <video controls playsinline preload="metadata" aria-label="主管勉勵影片" data-i18n-aria="leaderVideoTitle">
           <source src="./assets/主管勉勵影片.mp4" type="video/mp4">
-          您的瀏覽器不支援 HTML5 影片播放。
         </video>
+        <button type="button" class="video-play-button" aria-label="播放主管勉勵影片" data-i18n-aria="leaderVideoPlay">
+          <span aria-hidden="true">▶</span>
+        </button>
       </div>
     </div>
   </section>
@@ -636,6 +657,7 @@
             <li data-i18n-html="trackOneItem2"><strong>愛心加碼日：</strong>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！</li>
             <li data-i18n-html="trackOneItem3"><strong>捐款抽好禮：</strong>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。</li>
             <li data-i18n-html="trackOneItem4"><strong>合法報稅收據：</strong>台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。</li>
+            <li data-i18n-html="trackOneItem5"><strong>捐款管道：</strong>請與趙睿濬Jimmy(分機2111)聯繫。</li>
           </ul>
         </div>
 
@@ -725,13 +747,14 @@
         walkTarget: "目標：30,000 公里",
         donationProgress: "有錢出錢捐款進度", walkProgress: "有力出力健走里程進度",
         leaderTitle: "主管愛心勉勵", leaderSubtitle: "邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量",
-        leaderVideoTitle: "主管勉勵影片",
+        leaderVideoTitle: "主管勉勵影片", leaderVideoPlay: "播放主管勉勵影片",
         rulesTitle: "雙軌參與方式", rulesSubtitle: "自由參與，您可以選擇出錢、出力，或兩個都來！",
         trackOneTag: "機制一｜有錢出錢", trackOneTitle: "愛心捐款抽好禮",
         trackOneItem1: "<strong>邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。</strong>",
         trackOneItem2: "<strong>愛心加碼日：</strong>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！",
         trackOneItem3: "<strong>捐款抽好禮：</strong>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。",
         trackOneItem4: "<strong>合法報稅收據：</strong>台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。",
+        trackOneItem5: "<strong>捐款管道：</strong>請與趙睿濬Jimmy(分機2111)聯繫。",
         trackTwoTag: "機制二｜有力出力", trackTwoTitle: "公益健走挑戰",
         trackTwoItem1: "<strong>邀請全體同仁用腳步體會偏鄉學童的求學日常，每步行1公里，公司就捐出新台幣1元。</strong>",
         trackTwoItem2: "<strong>3萬公里挑戰：</strong>全體員工共同挑戰3萬公里，達成目標，公司額外加碼捐款2萬元！(公司最高捐款總金額5萬元)",
@@ -766,13 +789,14 @@
         walkTarget: "Target: 30,000 km",
         donationProgress: "Total Donation Progress", walkProgress: "Total Walking Distance",
         leaderTitle: "A Message from Our Leaders", leaderSubtitle: "Let's come together and turn every step and every donation into meaningful support for children in remote communities.",
-        leaderVideoTitle: "Leadership Message Video",
+        leaderVideoTitle: "Leadership Message Video", leaderVideoPlay: "Play the leadership message video",
         rulesTitle: "Two Ways to Make a Difference", rulesSubtitle: "Take part in the way that works best for you—donate, walk, or do both!",
         trackOneTag: "Track 1 | Give What You Can", trackOneTitle: "Donate with Love, Enjoy a Little Surprise",
         trackOneItem1: "<strong>All employees, suppliers, and contractors are welcome to participate through voluntary donations. There is no minimum or maximum donation amount.</strong>",
         trackOneItem2: "<strong>Donation Matching Tuesdays:</strong> Every Tuesday, the company will match the total donations received that day on a <strong>1:1 basis</strong>, up to NT$10,000 per week!",
         trackOneItem3: "<strong>Donation Raffle:</strong> For every <strong>NT$500</strong> donated in a single transaction, donors will receive <strong>1 raffle ticket</strong> (2 tickets for NT$1,000 and so on). Prizes will be unlocked as the company's total donations reach the specified milestones.",
         trackOneItem4: "<strong>Official Donation Receipt:</strong> World Vision Taiwan will issue official donation receipts that can be used for individual income tax filing.",
+        trackOneItem5: "<strong>Donation inquiries:</strong> Please contact Jimmy Zhao (Ext. 2111).",
         trackTwoTag: "Track 2 | Give Your Time", trackTwoTitle: "Charity Walking Challenge",
         trackTwoItem1: "<strong>We invite all GPTC employees to experience the daily journey of children in remote communities through walking. For every kilometer walked, the company will donate NT$1.</strong>",
         trackTwoItem2: "<strong>30,000 km Challenge:</strong> All employees will work together to reach a collective goal of 30,000 km. Once the goal is achieved, the company will contribute an additional NT$20,000, bringing its total donation to a maximum of NT$50,000.",
@@ -847,15 +871,15 @@
 
     const PRIZE_I18N = {
       1: {
-        en: { name: "7-11 Coffee Coupon", qty: "X 10 Winners", value: "Value: NT$45", desc: "Redeemable for one medium latte or large Americano from CITY CAFE (hot or iced)." },
+        en: { name: "7-11 Coffee Coupon(1 Piece)", qty: "X 10 Winners", value: "Value: NT$45", desc: "Redeemable for one medium latte or large Americano from CITY CAFE (hot or iced)." },
         zh: { name: "7-11 咖啡券乙張", qty: "X 10名", value: "價值 45 元", desc: "可兌換CITY CAFE中杯拿鐵或大杯美式一杯（冰/熱不限）。" }
       },
       2: {
-        en: { name: "Teascovery Hinoki Leaf Gift Box", qty: "X 3 Winners", value: "Value: NT$1,200", desc: "Inspired by Taiwan's native Hinoki, this sustainable gift set includes one Hinoki hand wash and one Hinoki body wash." },
+        en: { name: "CHA TZU TANG Incense Cedar Leaf Duo Gift Set", qty: "X 3 Winners", value: "Value: NT$1,200", desc: "Inspired by Taiwan's native Hinoki, this sustainable gift set includes one Hinoki hand wash and one Hinoki body wash." },
         zh: { name: "茶籽堂肖楠葉雙入禮盒", qty: "X 3名", value: "價值 1,200 元", desc: "以台灣在地植物肖楠葉為靈感，傳遞友善土地、珍惜自然資源的永續生活理念，內含肖楠葉洗手露、沐浴露各一瓶。" }
       },
       3: {
-        en: { name: "inBlooom x Maktar Limited-Edition Pocket Charger Gift Set", qty: "X 3 Winners", value: "Value: NT$1,690", desc: "inBlooom's locally inspired design promotes environmental protection and social good, helping community mothers develop sustainable livelihoods." },
+        en: { name: "InBlooom x Maktar Pocket Fast Charger Gift Set", qty: "X 3 Winners", value: "Value: NT$1,690", desc: "inBlooom's locally inspired design promotes environmental protection and social good, helping community mothers develop sustainable livelihoods." },
         zh: { name: "印花樂 X Maktar 聯名口袋快充禮盒組", qty: "X 3名", value: "價值 1,690 元", desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。" }
       }
     };
@@ -1198,6 +1222,17 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("lang-zh").addEventListener("click", () => applyLanguage("zh"));
       document.getElementById("lang-en").addEventListener("click", () => applyLanguage("en"));
+      const leaderVideo = document.querySelector("#gm-video video");
+      const leaderVideoPlayButton = document.querySelector("#gm-video .video-play-button");
+      leaderVideoPlayButton.addEventListener("click", () => {
+        leaderVideo.play().catch(error => {
+          leaderVideoPlayButton.hidden = false;
+          console.error("Unable to play the leadership video.", error);
+        });
+      });
+      leaderVideo.addEventListener("play", () => { leaderVideoPlayButton.hidden = true; });
+      leaderVideo.addEventListener("pause", () => { leaderVideoPlayButton.hidden = false; });
+      leaderVideo.addEventListener("ended", () => { leaderVideoPlayButton.hidden = false; });
       applyLanguage(currentLanguage);
       checkCampaignExpiration();
       renderStats();
