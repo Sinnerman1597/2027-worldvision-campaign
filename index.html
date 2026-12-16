@@ -229,11 +229,11 @@
       box-shadow: var(--shadow);
       background: #0f172a;
     }
-    .video-wrapper iframe {
+    .video-wrapper video {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      border: 0;
+      object-fit: contain;
     }
 
     /* ==========================================================================
@@ -612,14 +612,10 @@
       <h2 class="section-title" data-i18n="leaderTitle">主管愛心勉勵</h2>
       <p class="section-subtitle" data-i18n="leaderSubtitle">邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量</p>
       <div class="video-wrapper">
-        <!-- 請將 src 替換為 YouTube 嵌入連結或公司內部影片路徑 -->
-        <iframe
-          src="https://youtu.be/hKZSiZrTs-E"
-          title="主管勉勵影片"
-          data-i18n-title="leaderVideoTitle"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+        <video controls playsinline preload="metadata" aria-label="主管勉勵影片" data-i18n-aria="leaderVideoTitle">
+          <source src="./assets/主管勉勵影片.mp4" type="video/mp4">
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
       </div>
     </div>
   </section>
@@ -675,7 +671,7 @@
   <section id="past-achievements">
     <div class="container">
       <h2 class="section-title" data-i18n="achievementTitle">過去一年度愛心成果｜梅花國小繪畫專班</h2>
-      <p class="section-subtitle" data-i18n="achievementSubtitle">去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！</p>
+      <p class="section-subtitle" data-i18n-html="achievementSubtitle">去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！</p>
 
       <div class="carousel-wrapper" aria-label="梅花國小繪畫作品輪播牆" data-i18n-aria="carouselWrapper">
         <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="上一張" data-i18n-aria="carouselPrev">❮</button>
@@ -759,14 +755,14 @@
         kmUnit: "公里"
       },
       en: {
-        kicker: "2027 GPTC Charity Campaign", mainTitle: "Walking Together for Every Child, Spreading Kindness Every Step of the Way",
-        heroAlt: "Walking Together for Every Child, Spreading Kindness Every Step of the Way — campaign key visual",
+        kicker: "2027 GPTC Charity Campaign", mainTitle: "Walking Together for Children, Spreading Kindness Every Step of the Way",
+        heroAlt: "Walking Together for Children, Spreading Kindness Every Step of the Way — campaign key visual",
         heroIntro: "For many of us, going to school is an ordinary part of daily life. For children in remote areas and underserved families, however, the journey to school can take as long as an hour. When access to education is hindered by such challenges, <strong>the number of children and adolescents experiencing interruptions in their education has reached a four-year high</strong>, further limiting their opportunities to break the cycle of poverty.<br>Every child deserves an equal opportunity to pursue their dreams. This year, we invite all GPTC employees to join us once again in making a difference.<strong>Whether through a donation or by taking part in our charity walk, everyone can contribute in their own way.</strong>Together, we can turn every act of kindness into meaningful support that helps children move forward!",
         heroDate: "Campaign Period: Dec. 21, 2026 (Mon) – Jan. 8, 2027 (Fri)",
         activeStatus: "Campaign in Progress", endedStatus: "Campaign Ended (Thank you for your enthusiastic participation)",
-        donateCta: "Donate Now (Give What You Can)", walkCta: "Log Your Walking Mileage (Do Your Part)",
+        donateCta: "Donate Now (Give What You Can)", walkCta: "Log Your Walking Mileage (Give Your Time)",
         donationLabel: "Give What You Can | Supporting World Vision Taiwan's Education Assistance Program · Total Donations",
-        donationTarget: "Target: NT$ 80,000", walkLabel: "Do Your Part | Walking in Solidarity with Children · Company Donation · Total Distance",
+        donationTarget: "Target: NT$ 80,000", walkLabel: "Give Your Time | Walking in Solidarity with Children · Company Donation · Total Distance",
         walkTarget: "Target: 30,000 km",
         donationProgress: "Total Donation Progress", walkProgress: "Total Walking Distance",
         leaderTitle: "A Message from Our Leaders", leaderSubtitle: "Let's come together and turn every step and every donation into meaningful support for children in remote communities.",
@@ -777,14 +773,14 @@
         trackOneItem2: "<strong>Donation Matching Tuesdays:</strong> Every Tuesday, the company will match the total donations received that day on a <strong>1:1 basis</strong>, up to NT$10,000 per week!",
         trackOneItem3: "<strong>Donation Raffle:</strong> For every <strong>NT$500</strong> donated in a single transaction, donors will receive <strong>1 raffle ticket</strong> (2 tickets for NT$1,000 and so on). Prizes will be unlocked as the company's total donations reach the specified milestones.",
         trackOneItem4: "<strong>Official Donation Receipt:</strong> World Vision Taiwan will issue official donation receipts that can be used for individual income tax filing.",
-        trackTwoTag: "Track 2 | Do Your Part", trackTwoTitle: "Charity Walking Challenge",
+        trackTwoTag: "Track 2 | Give Your Time", trackTwoTitle: "Charity Walking Challenge",
         trackTwoItem1: "<strong>We invite all GPTC employees to experience the daily journey of children in remote communities through walking. For every kilometer walked, the company will donate NT$1.</strong>",
         trackTwoItem2: "<strong>30,000 km Challenge:</strong> All employees will work together to reach a collective goal of 30,000 km. Once the goal is achieved, the company will contribute an additional NT$20,000, bringing its total donation to a maximum of NT$50,000.",
         trackTwoItem3: "<strong>How to Submit Your Mileage:</strong> Use the STRAVA app or your phone's built-in health tracking app to record your walking and running distance. Every Friday, send a screenshot of your total walking and running distance for that week to Jimmy Zhaovia email or Microsoft Teams: Jimmy_Zhao@gptc.com.tw.",
         manualItem: "<strong>APP User Guide:</strong><a href=\"./assets/操作手冊.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Click here to view the user guide</a>",
         prizeTitle: "Give What You Can · Stage-Unlocked Prize Draw", prizeSubtitle: "Special prizes will be unlocked as the company's total donations reach each milestone.",
         achievementTitle: "Last Year's Impact | Meihua Elementary School Art Program",
-        achievementSubtitle: "Last year, funds raised through GPTC's charity campaign supported Meihua Elementary School in Jianshi Township, Hsinchu County, providing children with opportunities to participate in after-school art classes and develop their artistic talents.<br>A collection of the children's artwork created over the past year is now on display on the 4th floor of GPTC's headquarters. Everyone is welcome to visit and enjoy their creative work!",
+        achievementSubtitle: "Last year, funds raised through GPTC's charity campaign supported Meihua Elementary School in Jianshi Township, Hsinchu County, providing children with opportunities to participate in after-school art classes and develop their artistic talents. <br>A collection of the children's artwork created over the past year is now on display on the 4th floor of GPTC's headquarters. Everyone is welcome to visit and enjoy their creative work!",
         carouselWrapper: "Meihua Elementary School Artwork Gallery", carouselPrev: "Previous", carouselNext: "Next", carouselDots: "Artwork Gallery Navigation",
         noticeTitle: "Important Notes",
         notice1: "Personal information collected will be used solely for purposes related to this campaign and will not be used for any other purposes.",
@@ -813,7 +809,7 @@
       const text = TRANSLATIONS[currentLanguage];
       document.documentElement.lang = currentLanguage === "en" ? "en" : "zh-Hant-TW";
       document.title = currentLanguage === "en"
-        ? "2027 GPTC Charity Campaign | Walking Together for Every Child, Spreading Kindness Every Step of the Way"
+        ? "2027 GPTC Charity Campaign | Walking Together for Children, Spreading Kindness Every Step of the Way"
         : "2027弘塑愛心募捐｜展望童行‧愛心不停";
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
