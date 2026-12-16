@@ -93,8 +93,11 @@
       display: block;
     }
     .hero-title-kicker {
-      font-size: 1.15rem;
+      font-size: calc(2.15rem - 2pt);
       font-weight: 600;
+    }
+    .hero-title-main {
+      font-size: 2.15rem;
     }
     .hero-date {
       font-size: 1.05rem;
@@ -128,6 +131,36 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: var(--secondary); color: #fff; }
     .btn.disabled { background: #94a3b8; cursor: not-allowed; pointer-events: none; }
+
+    .language-switcher {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: inline-flex;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    .language-switcher button {
+      min-width: 54px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .language-switcher button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    @media (max-width: 600px) {
+      .language-switcher { top: 10px; right: 10px; }
+      .language-switcher button { min-width: 48px; height: 32px; }
+    }
 
     /* ==========================================================================
        3. 即時數據儀表板 (Impact Stats)
@@ -512,13 +545,17 @@
   </style>
 </head>
 <body>
+  <div class="language-switcher" role="group" aria-label="Language selection">
+    <button type="button" id="lang-zh" class="active" lang="zh-Hant-TW">中文</button>
+    <button type="button" id="lang-en" lang="en">EN</button>
+  </div>
 
   <!-- 1. 主視覺與活動標題 -->
   <header class="hero">
     <div class="container">
       <h1 class="hero-title">
-        <span class="hero-title-kicker">2027弘塑愛心募捐</span>
-        <span class="hero-title-main">展望童行‧愛心不停</span>
+        <span class="hero-title-kicker" data-i18n="kicker">2027弘塑愛心募捐</span>
+        <span class="hero-title-main" data-i18n="mainTitle">展望童行・愛心不停</span>
       </h1>
       <div class="hero-visual-row">
         <div class="hero-banner-wrapper">
@@ -527,20 +564,20 @@
             src="./assets/主視覺圖.png"
             onerror="this.onerror=null;this.src='https://placehold.co/900x600/e5434f/ffffff?text=%E8%AB%8B%E5%B0%87%E7%AC%AC%E4%B8%80%E5%BC%B5%E9%99%84%E5%9C%96%E5%AD%98%E7%82%BA+assets/%E4%B8%BB%E8%A6%96%E8%A6%BA%E5%9C%96.png';"
             alt="展望童行‧愛心不停 主視覺圖"
+            data-i18n-alt="heroAlt"
           />
         </div>
-        <p class="hero-intro">對我們而言，上學或許是一件再平凡不過的事；但對偏鄉及弱勢家庭的孩子來說，卻可能是一段需要走上一小時的漫長路程。當求學之路充滿阻礙，<strong>兒少中斷升學創4年新高</strong>，更限制了翻轉貧窮的可能。
-每個孩子都值得擁有公平追夢的機會，今年，邀請弘塑科技員工再次伸出援手，<strong>無論是一份捐款，或是一次公益健走，歡迎有錢出錢、有力出力</strong>，讓每一份善意化為陪伴孩子前進的力量！
+        <p class="hero-intro" data-i18n-html="heroIntro">對我們而言，上學或許是一件再平凡不過的事；但對偏鄉及弱勢家庭的孩子來說，卻可能是一段需要走上一小時的漫長路程。當求學之路充滿阻礙，<strong>兒少中斷升學創4年新高</strong>，更限制了翻轉貧窮的可能。<br>每個孩子都值得擁有公平追夢的機會，今年，邀請弘塑科技員工再次伸出援手，<strong>無論是一份捐款，或是一次公益健走，歡迎有錢出錢、有力出力</strong>，讓每一份善意化為陪伴孩子前進的力量！
 </p>
       </div>
-      <p class="hero-date">活動期間：2026/12/21 (一) – 2027/01/08 (五)</p>
+      <p class="hero-date" data-i18n="heroDate">活動期間：2026/12/21 (一) – 2027/01/08 (五)</p>
 
       <!-- JS 動態判定活動是否已結束 -->
-      <div id="activity-status-badge" class="status-badge status-active">活動進行中</div>
+      <div id="activity-status-badge" class="status-badge status-active" data-i18n="activeStatus">活動進行中</div>
 
       <div class="cta-group">
-        <a href="#rules" class="btn btn-primary js-action-btn">立即參與捐款（有錢出錢）</a>
-        <a href="#rules" class="btn btn-secondary js-action-btn">登錄健走里程（有力出力）</a>
+        <a href="#rules" class="btn btn-primary js-action-btn" data-i18n="donateCta">立即參與捐款（有錢出錢）</a>
+        <a href="#rules" class="btn btn-secondary js-action-btn" data-i18n="walkCta">登錄健走里程（有力出力）</a>
       </div>
     </div>
   </header>
@@ -549,22 +586,22 @@
   <div class="container">
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">有錢出錢｜捐款贊助世界展望會助學紅包・累計金額</div>
+        <div class="stat-label" data-i18n="donationLabel">有錢出錢｜捐款贊助世界展望會助學紅包・累計金額</div>
         <div class="stat-value">NT$ <span id="stat-donation">0</span></div>
-        <div class="progress-track" id="donation-progress" role="progressbar" aria-label="有錢出錢捐款進度" aria-valuemin="0" aria-valuemax="80000">
+        <div class="progress-track" id="donation-progress" role="progressbar" aria-label="有錢出錢捐款進度" data-i18n-aria="donationProgress" aria-valuemin="0" aria-valuemax="80000">
           <div class="progress-fill" id="donation-progress-fill"></div>
           <span class="progress-marker" id="donation-progress-marker" aria-hidden="true"></span>
         </div>
-        <div class="progress-target">目標：NT$ 80,000</div>
+        <div class="progress-target" data-i18n="donationTarget">目標：NT$ 80,000</div>
       </div>
       <div class="stat-card blue">
-        <div class="stat-label">有力出力｜體會學童上學艱辛‧公司幫你捐‧累計里程</div>
+        <div class="stat-label" data-i18n="walkLabel">有力出力｜體會學童上學艱辛‧公司幫你捐・累計里程</div>
         <div class="stat-value"><span id="stat-km">0</span> km</div>
-        <div class="progress-track" id="km-progress" role="progressbar" aria-label="有力出力健走里程進度" aria-valuemin="0" aria-valuemax="30000">
+        <div class="progress-track" id="km-progress" role="progressbar" aria-label="有力出力健走里程進度" data-i18n-aria="walkProgress" aria-valuemin="0" aria-valuemax="30000">
           <div class="progress-fill" id="km-progress-fill"></div>
           <span class="progress-marker" id="km-progress-marker" aria-hidden="true"></span>
         </div>
-        <div class="progress-target">目標：30,000 公里</div>
+        <div class="progress-target" data-i18n="walkTarget">目標：30,000 公里</div>
       </div>
     </div>
   </div>
@@ -572,13 +609,14 @@
   <!-- 3. 主管勉勵影片嵌入區 -->
   <section id="gm-video">
     <div class="container">
-      <h2 class="section-title">主管愛心勉勵</h2>
-      <p class="section-subtitle">邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量</p>
+      <h2 class="section-title" data-i18n="leaderTitle">主管愛心勉勵</h2>
+      <p class="section-subtitle" data-i18n="leaderSubtitle">邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量</p>
       <div class="video-wrapper">
         <!-- 請將 src 替換為 YouTube 嵌入連結或公司內部影片路徑 -->
         <iframe
           src="https://youtu.be/hKZSiZrTs-E"
           title="主管勉勵影片"
+          data-i18n-title="leaderVideoTitle"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
@@ -589,32 +627,32 @@
   <!-- 4. 雙軌遊戲機制說明 -->
   <section id="rules">
     <div class="container">
-      <h2 class="section-title">雙軌參與方式</h2>
-      <p class="section-subtitle">自由參與，您可以選擇出錢、出力，或兩個都來！</p>
+      <h2 class="section-title" data-i18n="rulesTitle">雙軌參與方式</h2>
+      <p class="section-subtitle" data-i18n="rulesSubtitle">自由參與，您可以選擇出錢、出力，或兩個都來！</p>
 
       <div class="tracks-grid">
         <!-- 軌道一：有錢出錢 -->
         <div class="track-card">
-          <span class="track-tag">機制一｜有錢出錢</span>
-          <h3>愛心捐款抽好禮</h3>
+          <span class="track-tag" data-i18n="trackOneTag">機制一｜有錢出錢</span>
+          <h3 data-i18n="trackOneTitle">愛心捐款抽好禮</h3>
           <ul class="track-list">
-            <li><strong>邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。</li>
-            <li><strong>愛心加碼日：</strong>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！</li>
-            <li><strong>捐款抽好禮：</strong>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。</li>
-            <li><strong>合法報稅收據：</strong>台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。</li>
+            <li data-i18n-html="trackOneItem1"><strong>邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。</li>
+            <li data-i18n-html="trackOneItem2"><strong>愛心加碼日：</strong>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！</li>
+            <li data-i18n-html="trackOneItem3"><strong>捐款抽好禮：</strong>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。</li>
+            <li data-i18n-html="trackOneItem4"><strong>合法報稅收據：</strong>台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。</li>
           </ul>
         </div>
 
         <!-- 軌道二：有力出力 -->
         <div class="track-card walk">
-          <span class="track-tag">機制二｜有力出力</span>
-          <h3>公益健走挑戰</h3>
+          <span class="track-tag" data-i18n="trackTwoTag">機制二｜有力出力</span>
+          <h3 data-i18n="trackTwoTitle">公益健走挑戰</h3>
           <ul class="track-list">
-            <li><strong>邀請全體同仁用腳步體會偏鄉學童的求學日常，每步行1公里，公司就捐出新台幣1元。</li>
-            <li><strong>3萬公里挑戰：</strong>全體員工共同挑戰3萬公里，達成目標，公司額外加碼捐款2萬元！(公司最高捐款總金額5萬元)</li>
-            <li><strong>登錄方式：</strong>使用運動APP「STRAVA」或手機內建健康資訊，每週五回傳當週步行+跑步距離里程截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。</li>
+            <li data-i18n-html="trackTwoItem1"><strong>邀請全體同仁用腳步體會偏鄉學童的求學日常，每步行1公里，公司就捐出新台幣1元。</li>
+            <li data-i18n-html="trackTwoItem2"><strong>3萬公里挑戰：</strong>全體員工共同挑戰3萬公里，達成目標，公司額外加碼捐款2萬元！(公司最高捐款總金額5萬元)</li>
+            <li data-i18n-html="trackTwoItem3"><strong>登錄方式：</strong>使用運動APP「STRAVA」或手機內建健康資訊，每週五回傳當週步行+跑步距離里程截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。</li>
             <!-- 後續請將 href 填入公開可存取的 PDF 網址；例如 "./assets/APP操作手冊.pdf" -->
-            <li><strong>APP 操作手冊：</strong><a href="./assets/操作手冊.pdf" target="_blank" rel="noopener noreferrer">點擊查看操作手冊</a></li>
+            <li data-i18n-html="manualItem"><strong>APP 操作手冊：</strong><a href="./assets/操作手冊.pdf" target="_blank" rel="noopener noreferrer">點擊查看操作手冊</a></li>
           </ul>
         </div>
       </div>
@@ -624,8 +662,8 @@
   <!-- 5. 抽獎獎品展示區（依附圖三階段門檻自動判斷半透明/清晰解鎖） -->
   <section id="prizes">
     <div class="container">
-      <h2 class="section-title">有錢出錢‧階段解鎖抽獎獎品</h2>
-      <p class="section-subtitle">全廠累積總捐款金額達標即刻解鎖該階段好禮</p>
+      <h2 class="section-title" data-i18n="prizeTitle">有錢出錢‧階段解鎖抽獎獎品</h2>
+      <p class="section-subtitle" data-i18n="prizeSubtitle">全廠累積總捐款金額達標即刻解鎖該階段好禮</p>
 
       <div class="prizes-grid" id="prizes-grid">
         <!-- 由 JS 動態渲染獎品卡片 -->
@@ -636,11 +674,11 @@
   <!-- 6. 過去一年成果展示區（梅花國小繪畫班 16 張作品輪播牆） -->
   <section id="past-achievements">
     <div class="container">
-      <h2 class="section-title">過去一年度愛心成果｜梅花國小繪畫專班</h2>
-      <p class="section-subtitle">去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！</p>
+      <h2 class="section-title" data-i18n="achievementTitle">過去一年度愛心成果｜梅花國小繪畫專班</h2>
+      <p class="section-subtitle" data-i18n="achievementSubtitle">去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！</p>
 
-      <div class="carousel-wrapper" aria-label="梅花國小繪畫作品輪播牆">
-        <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="上一張">❮</button>
+      <div class="carousel-wrapper" aria-label="梅花國小繪畫作品輪播牆" data-i18n-aria="carouselWrapper">
+        <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="上一張" data-i18n-aria="carouselPrev">❮</button>
 
         <div class="carousel-viewport" id="carousel-viewport">
           <div class="carousel-track" id="carousel-track">
@@ -648,28 +686,28 @@
           </div>
         </div>
 
-        <button type="button" class="carousel-btn next" id="carousel-next" aria-label="下一張">❯</button>
+        <button type="button" class="carousel-btn next" id="carousel-next" aria-label="下一張" data-i18n-aria="carouselNext">❯</button>
       </div>
 
-      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="輪播分頁"></div>
+      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="輪播分頁" data-i18n-aria="carouselDots"></div>
     </div>
   </section>
 
   <!-- 7. 底部注意事項與聯絡方式 -->
   <footer>
     <div class="container">
-      <h3>活動注意事項</h3>
+      <h3 data-i18n="noticeTitle">活動注意事項</h3>
       <ul class="notice-list">
-        <li>所有收集之個人資訊僅用於此次活動必要使用，不會用於其他用途。</li>
-        <li>世界展望會將提供紙本捐款收據，可供報稅使用。</li>
-        <li>獎品將於 1 月底至 2 月初陸續發送。</li>
-        <li>獎品若遇缺貨將換成等值獎品。</li>
-        <li>主辦單位擁有活動最終解釋權。</li>
-        <li>依中華民國稅法規定，若獎項價值超過新台幣 1,000 元（含），須依規定填寫領獎確認書並繳交身份證影本供本公司報稅使用，並將以新台幣計價列入年度之個人綜合所得稅申報。</li>
+        <li data-i18n="notice1">所有收集之個人資訊僅用於此次活動必要使用，不會用於其他用途。</li>
+        <li data-i18n="notice2">世界展望會將提供紙本捐款收據，可供報稅使用。</li>
+        <li data-i18n="notice3">獎品將於 1 月底至 2 月初陸續發送。</li>
+        <li data-i18n="notice4">獎品若遇缺貨將換成等值獎品。</li>
+        <li data-i18n="notice5">主辦單位擁有活動最終解釋權。</li>
+        <li data-i18n="notice6">依中華民國稅法規定，若獎項價值超過新台幣 1,000 元（含），須依規定填寫領獎確認書並繳交身份證影本供本公司報稅使用，並將以新台幣計價列入年度之個人綜合所得稅申報。</li>
       </ul>
       <div class="contact-box">
-        <div>主辦單位：永續暨企業溝通部</div>
-        <div>活動聯絡窗口：趙睿濬 分機 #2111 / Jimmy_Zhao@gptc.com.tw</div>
+        <div data-i18n="organizer">主辦單位：永續暨企業溝通部</div>
+        <div data-i18n="contact">活動聯絡窗口：趙睿濬 分機 #2111 / Jimmy_Zhao@gptc.com.tw</div>
       </div>
     </div>
   </footer>
@@ -678,6 +716,173 @@
        Vanilla JS 模組化邏輯區（日期檢查、數據渲染、自動門檻解鎖、作品輪播牆）
        ========================================================================== -->
   <script>
+    const TRANSLATIONS = {
+      zh: {
+        kicker: "2027弘塑愛心募捐", mainTitle: "展望童行・愛心不停",
+        heroAlt: "展望童行‧愛心不停 主視覺圖",
+        heroIntro: "對我們而言，上學或許是一件再平凡不過的事；但對偏鄉及弱勢家庭的孩子來說，卻可能是一段需要走上一小時的漫長路程。當求學之路充滿阻礙，<strong>兒少中斷升學創4年新高</strong>，更限制了翻轉貧窮的可能。<br>每個孩子都值得擁有公平追夢的機會，今年，邀請弘塑科技員工再次伸出援手，<strong>無論是一份捐款，或是一次公益健走，歡迎有錢出錢、有力出力</strong>，讓每一份善意化為陪伴孩子前進的力量！",
+        heroDate: "活動期間：2026/12/21 (一) – 2027/01/08 (五)",
+        activeStatus: "活動進行中", endedStatus: "活動已結束（感謝全體同仁熱情參與）",
+        donateCta: "立即參與捐款（有錢出錢）", walkCta: "登錄健走里程（有力出力）",
+        donationLabel: "有錢出錢｜捐款贊助世界展望會助學紅包・累計金額",
+        donationTarget: "目標：NT$ 80,000", walkLabel: "有力出力｜體會學童上學艱辛‧公司幫你捐・累計里程",
+        walkTarget: "目標：30,000 公里",
+        donationProgress: "有錢出錢捐款進度", walkProgress: "有力出力健走里程進度",
+        leaderTitle: "主管愛心勉勵", leaderSubtitle: "邀請全體同仁攜手響應，將每一份步數與捐款化為偏鄉孩童的成長力量",
+        leaderVideoTitle: "主管勉勵影片",
+        rulesTitle: "雙軌參與方式", rulesSubtitle: "自由參與，您可以選擇出錢、出力，或兩個都來！",
+        trackOneTag: "機制一｜有錢出錢", trackOneTitle: "愛心捐款抽好禮",
+        trackOneItem1: "<strong>邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。</strong>",
+        trackOneItem2: "<strong>愛心加碼日：</strong>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！",
+        trackOneItem3: "<strong>捐款抽好禮：</strong>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。",
+        trackOneItem4: "<strong>合法報稅收據：</strong>台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。",
+        trackTwoTag: "機制二｜有力出力", trackTwoTitle: "公益健走挑戰",
+        trackTwoItem1: "<strong>邀請全體同仁用腳步體會偏鄉學童的求學日常，每步行1公里，公司就捐出新台幣1元。</strong>",
+        trackTwoItem2: "<strong>3萬公里挑戰：</strong>全體員工共同挑戰3萬公里，達成目標，公司額外加碼捐款2萬元！(公司最高捐款總金額5萬元)",
+        trackTwoItem3: "<strong>登錄方式：</strong>使用運動APP「STRAVA」或手機內建健康資訊，每週五回傳當週步行+跑步距離里程截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。",
+        manualItem: "<strong>APP 操作手冊：</strong><a href=\"./assets/操作手冊.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">點擊查看操作手冊</a>",
+        prizeTitle: "有錢出錢‧階段解鎖抽獎獎品", prizeSubtitle: "全廠累積總捐款金額達標即刻解鎖該階段好禮",
+        achievementTitle: "過去一年度愛心成果｜梅花國小繪畫專班",
+        achievementSubtitle: "去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！",
+        carouselWrapper: "梅花國小繪畫作品輪播牆", carouselPrev: "上一張", carouselNext: "下一張", carouselDots: "輪播分頁",
+        noticeTitle: "活動注意事項",
+        notice1: "所有收集之個人資訊僅用於此次活動必要使用，不會用於其他用途。",
+        notice2: "世界展望會將提供紙本捐款收據，可供報稅使用。",
+        notice3: "獎品將於 1 月底至 2 月初陸續發送。",
+        notice4: "獎品若遇缺貨將換成等值獎品。",
+        notice5: "主辦單位擁有活動最終解釋權。",
+        notice6: "依中華民國稅法規定，若獎項價值超過新台幣 1,000 元（含），須依規定填寫領獎確認書並繳交身份證影本供本公司報稅使用，並將以新台幣計價列入年度之個人綜合所得稅申報。",
+        organizer: "主辦單位：永續暨企業溝通部",
+        contact: "活動聯絡窗口：趙睿濬 分機 #2111 / Jimmy_Zhao@gptc.com.tw",
+        unlocked: "已解鎖", locked: "未解鎖", endedCta: "活動已結束",
+        carouselArtAlt: "梅花國小繪畫作品", dotLabel: "第", dotSuffix: "組作品",
+        kmUnit: "公里"
+      },
+      en: {
+        kicker: "2027 Hong Su Love Donation", mainTitle: "Leading Every Child toward a Brighter Future",
+        heroAlt: "Leading Every Child toward a Brighter Future — campaign key visual",
+        heroIntro: "For many of us, going to school is ordinary; for children in remote and underserved communities, however, it can mean a journey of up to an hour. Barriers to education <strong>have pushed school discontinuation among children and youth to a four-year high</strong>, further limiting the possibility of escaping poverty.<br>Every child deserves a fair chance to pursue dreams. This year, we invite HONG SU employees to lend a hand again—<strong>through a donation or a charity walk, everyone can contribute and make a difference</strong>—turning every act of kindness into support for children moving forward!",
+        heroDate: "Campaign Period: 2026/12/21 (Mon) – 2027/01/08 (Fri)",
+        activeStatus: "Campaign Active", endedStatus: "Campaign Ended (Thank you for your enthusiastic participation)",
+        donateCta: "Donate Now (Give Generously)", walkCta: "Log Walking Mileage (Give Your Strength)",
+        donationLabel: "Give Generously | Donations supporting World Vision Taiwan study red packets · Cumulative amount",
+        donationTarget: "Target: NT$ 80,000", walkLabel: "Give Your Strength | Experience children's journey to school · Company donation · Cumulative mileage",
+        walkTarget: "Target: 30,000 km",
+        donationProgress: "Donation progress", walkProgress: "Walking mileage progress",
+        leaderTitle: "Leadership Encouragement", leaderSubtitle: "Join together as a team—turn every step and every donation into support for children in remote communities",
+        leaderVideoTitle: "Leadership Encouragement Video",
+        rulesTitle: "Two Ways to Participate", rulesSubtitle: "Participate freely—give money, give effort, or do both!",
+        trackOneTag: "Mechanism 1 | Give Generously", trackOneTitle: "Love Donation and Prize Draw",
+        trackOneItem1: "<strong>All employees, suppliers, and contractors are welcome to donate freely; donation amounts are unrestricted.</strong>",
+        trackOneItem2: "<strong>Love-Matching Tuesday:</strong> Every Tuesday, the company doubles the love of donations received that day, <strong>matching donations 1:1</strong>, with a maximum of NT$10,000 in company matching per week!",
+        trackOneItem3: "<strong>Donation Prize Draw:</strong> For every full <strong>NT$500</strong> donated in a single transaction, receive <strong>1 raffle ticket</strong> (2 tickets for NT$1,000 and so on). Prizes are unlocked when the company's cumulative donations reach the listed thresholds.",
+        trackOneItem4: "<strong>Tax-deductible receipt:</strong> World Vision Taiwan will issue an official donation receipt for use in personal annual income tax reporting.",
+        trackTwoTag: "Mechanism 2 | Give Your Strength", trackTwoTitle: "Charity Walking Challenge",
+        trackTwoItem1: "<strong>Invite all colleagues to experience the daily journey of children in remote communities: for every 1 kilometer walked, the company donates NT$1.</strong>",
+        trackTwoItem2: "<strong>30,000 km Challenge:</strong> All employees collectively aim to reach 30,000 km. Upon completion, the company will add an extra NT$20,000! (Maximum total company donation: NT$50,000)",
+        trackTwoItem3: "<strong>How to log:</strong> Use the STRAVA app or built-in mobile health data, and send a weekly screenshot of walking and running mileage on Friday via email or Teams to Jimmy Zhao: Jimmy_Zhao@gptc.com.tw.",
+        manualItem: "<strong>APP Manual:</strong><a href=\"./assets/操作手冊.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">View the Manual (PDF)</a>",
+        prizeTitle: "Give Generously · Stage-Unlocked Prize Draw", prizeSubtitle: "Love gifts are unlocked as soon as the company's cumulative donations reach each threshold",
+        achievementTitle: "Last Year's Love in Action | Meihua Elementary School Art Class",
+        achievementSubtitle: "Last year, funds raised by Hong Su supported Meihua Elementary School in Jianshi Township, Hsinchu County, helping children participate in after-school art classes and letting their artistic talents flourish. This year's collection of children's artworks is now exhibited on the 4th floor of the Hong Su headquarters. Everyone is welcome to enjoy the exhibition!",
+        carouselWrapper: "Meihua Elementary School art carousel", carouselPrev: "Previous", carouselNext: "Next", carouselDots: "Carousel pages",
+        noticeTitle: "Activity Notices",
+        notice1: "Personal information collected will only be used for this activity and will not be used for other purposes.",
+        notice2: "World Vision Taiwan will provide a paper donation receipt for tax reporting purposes.",
+        notice3: "Prizes will be delivered progressively from the end of January to early February.",
+        notice4: "If a prize is out of stock, it will be replaced with a prize of equivalent value.",
+        notice5: "The organizer reserves the final right of interpretation for this activity.",
+        notice6: "Under the tax laws of the Republic of China (Taiwan), if the value of a prize is NT$1,000 or more (inclusive), the recipient must complete a prize confirmation form and submit a copy of their ID for company tax reporting, and the prize value in NT$ will be included in annual individual income tax reporting.",
+        organizer: "Organizer: Sustainability and Corporate Communication Department",
+        contact: "Activity Contact: Jimmy Zhao, Extension #2111 / Jimmy_Zhao@gptc.com.tw",
+        unlocked: "Unlocked", locked: "Locked", endedCta: "Campaign Ended",
+        carouselArtAlt: "Meihua Elementary School artwork", dotLabel: "Artwork group", dotSuffix: "",
+        kmUnit: "km"
+      }
+    };
+
+    let currentLanguage = "zh";
+    try {
+      currentLanguage = localStorage.getItem("campaign-language") || "zh";
+    } catch (error) {
+      currentLanguage = "zh";
+    }
+
+    function applyLanguage(language) {
+      currentLanguage = language === "en" ? "en" : "zh";
+      const text = TRANSLATIONS[currentLanguage];
+      document.documentElement.lang = currentLanguage === "en" ? "en" : "zh-Hant-TW";
+      document.title = currentLanguage === "en"
+        ? "2027 Hong Su Love Donation | Leading Every Child toward a Brighter Future"
+        : "2027弘塑愛心募捐｜展望童行‧愛心不停";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = text[el.dataset.i18n] || el.textContent;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = text[el.dataset.i18nHtml] || el.innerHTML;
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+        el.alt = text[el.dataset.i18nAlt] || el.alt;
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        el.title = text[el.dataset.i18nTitle] || el.title;
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        el.setAttribute("aria-label", text[el.dataset.i18nAria] || el.getAttribute("aria-label"));
+      });
+
+      document.getElementById("lang-zh").classList.toggle("active", currentLanguage === "zh");
+      document.getElementById("lang-en").classList.toggle("active", currentLanguage === "en");
+      document.getElementById("donation-progress").setAttribute("aria-label", text.donationProgress);
+      document.getElementById("km-progress").setAttribute("aria-label", text.walkProgress);
+
+      try {
+        localStorage.setItem("campaign-language", currentLanguage);
+      } catch (error) {
+        // Keep language switching functional when browser storage is unavailable.
+      }
+      if (typeof renderPrizes === "function") renderPrizes();
+      if (typeof renderCarouselTrack === "function") renderCarouselTrack();
+      if (typeof renderStats === "function") renderStats();
+      if (typeof checkCampaignExpiration === "function") checkCampaignExpiration();
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    const PRIZE_I18N = {
+      1: {
+        en: { name: "7-11 Coffee Coupon", qty: "X 10 Winners", value: "Value: NT$45", desc: "Redeemable for one medium latte or large Americano from CITY CAFE (hot or iced)." },
+        zh: { name: "7-11 咖啡券乙張", qty: "X 10名", value: "價值 45 元", desc: "可兌換CITY CAFE中杯拿鐵或大杯美式一杯（冰/熱不限）。" }
+      },
+      2: {
+        en: { name: "Teascovery Hinoki Leaf Gift Box", qty: "X 3 Winners", value: "Value: NT$1,200", desc: "Inspired by Taiwan's native Hinoki, this sustainable gift set includes one Hinoki hand wash and one Hinoki body wash." },
+        zh: { name: "茶籽堂肖楠葉雙入禮盒", qty: "X 3名", value: "價值 1,200 元", desc: "以台灣在地植物肖楠葉為靈感，傳遞友善土地、珍惜自然資源的永續生活理念，內含肖楠葉洗手露、沐浴露各一瓶。" }
+      },
+      3: {
+        en: { name: "inBlooom x Maktar Limited-Edition Pocket Charger Gift Set", qty: "X 3 Winners", value: "Value: NT$1,690", desc: "inBlooom's locally inspired design promotes environmental protection and social good, helping community mothers develop sustainable livelihoods." },
+        zh: { name: "印花樂 X Maktar 聯名口袋快充禮盒組", qty: "X 3名", value: "價值 1,690 元", desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。" }
+      }
+    };
+
+    const ARTWORK_I18N = {
+      0: { zhTitle: "弘塑人文", zhDesc: "弘塑 X 世界展望會［梅花國小繪畫班］作品特展", enTitle: "Hong Su Humanities", enDesc: "Hong Su x World Vision Taiwan [Meihua Elementary School Painting Class] Art Exhibition" },
+      1: { zhTitle: "梅花國小 / 二年級<br>吳芊涵 著", enTitle: "Meihua Elementary School / Grade 2<br>By Wu Chien-Han" },
+      2: { zhTitle: "梅花國小 / 三年級<br>朵優翡束 著", enTitle: "Meihua Elementary School / Grade 3<br>By Doyou Feishu" },
+      3: { zhTitle: "梅花國小 / 三年級<br>沙拉芭瓮 著", enTitle: "Meihua Elementary School / Grade 3<br>By Sara Baron" },
+      4: { zhTitle: "梅花國小 / 三年級<br>鐘欣儀 著", enTitle: "Meihua Elementary School / Grade 3<br>By Chung Hsin-Yi" },
+      5: { zhTitle: "梅花國小 / 五年級<br>王子萱 著", enTitle: "Meihua Elementary School / Grade 5<br>By Wang Tzu-Hsuan" },
+      6: { zhTitle: "梅花國小 / 四年級<br>范凱恩 著", enTitle: "Meihua Elementary School / Grade 4<br>By Fan Kai-En" },
+      7: { zhTitle: "梅花國小 / 四年級<br>范晨熙 著", enTitle: "Meihua Elementary School / Grade 4<br>By Fan Chen-Hsi" },
+      8: { zhTitle: "梅花國小 / 四年級<br>江珉萱 著", enTitle: "Meihua Elementary School / Grade 4<br>By Chiang Min-Hsuan" },
+      9: { zhTitle: "梅花國小 / 六年級<br>鐘耀霆 著", enTitle: "Meihua Elementary School / Grade 6<br>By Chung Yao-Ting" },
+      10: { zhTitle: "梅花國小 / 五年級<br>黃昱綺 著", enTitle: "Meihua Elementary School / Grade 5<br>By Huang Yu-Chi" },
+      11: { zhTitle: "梅花國小 / 五年級<br>彭巧妍 著", enTitle: "Meihua Elementary School / Grade 5<br>By Peng Chiao-Yen" },
+      12: { zhTitle: "梅花國小 / 四年級<br>劉泯宏 著", enTitle: "Meihua Elementary School / Grade 4<br>By Liu Min-Hung" },
+      13: { zhTitle: "梅花國小 / 四年級<br>彭祈允 著", enTitle: "Meihua Elementary School / Grade 4<br>By Peng Chi-Yun" },
+      14: { zhTitle: "梅花國小 / 六年級<br>古晨恩 著", enTitle: "Meihua Elementary School / Grade 6<br>By Ku Chen-En" },
+      15: { zhTitle: "梅花國小 / 六年級<br>古伍 著", enTitle: "Meihua Elementary School / Grade 6<br>By Ku Wu" }
+    };
+
     /**
      * [設定區] 更新活動數據時，修改 stats 內的累積數字，
      * 獎品會依 totalDonation 是否達到 threshold 門檻解鎖。
@@ -816,13 +1021,23 @@
       const end = new Date(CAMPAIGN_CONFIG.endDate);
       const badge = document.getElementById("activity-status-badge");
       const actionBtns = document.querySelectorAll(".js-action-btn");
+      const text = TRANSLATIONS[currentLanguage];
 
       if (now > end) {
-        badge.textContent = "活動已結束（感謝全體同仁熱情參與）";
+        badge.textContent = text.endedStatus;
         badge.className = "status-badge status-ended";
         actionBtns.forEach(btn => {
           btn.classList.add("disabled");
-          btn.textContent = "活動已結束";
+          btn.textContent = text.endedCta;
+        });
+      } else {
+        badge.textContent = text.activeStatus;
+        badge.className = "status-badge status-active";
+        actionBtns.forEach(btn => {
+          btn.classList.remove("disabled");
+          btn.textContent = btn.classList.contains("btn-primary")
+            ? text.donateCta
+            : text.walkCta;
         });
       }
     }
@@ -844,7 +1059,7 @@
       const kmProgressBar = document.getElementById("km-progress");
       kmProgressBar.setAttribute("aria-valuemax", kmTarget);
       kmProgressBar.setAttribute("aria-valuenow", Math.min(totalKm, kmTarget));
-      kmProgressBar.setAttribute("aria-valuetext", `${totalKm.toLocaleString()} / ${kmTarget.toLocaleString()} 公里`);
+      kmProgressBar.setAttribute("aria-valuetext", `${totalKm.toLocaleString()} / ${kmTarget.toLocaleString()} ${TRANSLATIONS[currentLanguage].kmUnit}`);
       document.getElementById("km-progress-fill").style.width = `${kmProgress}%`;
       document.getElementById("km-progress-marker").style.left = `${kmProgress}%`;
     }
@@ -856,6 +1071,7 @@
 
       grid.innerHTML = CAMPAIGN_CONFIG.prizes.map(prize => {
         const isUnlocked = currentTotal >= prize.threshold;
+        const localized = PRIZE_I18N[prize.tier][currentLanguage];
 
         return `
           <div class="prize-card tier-${prize.tier} ${isUnlocked ? "unlocked" : "locked"}">
@@ -864,26 +1080,51 @@
                 <span class="tier-num">${prize.tier}</span>
                 <span>NT$ ${prize.threshold.toLocaleString()}</span>
               </div>
-              <span class="prize-status">${isUnlocked ? "已解鎖" : "未解鎖"}</span>
+              <span class="prize-status">${isUnlocked ? TRANSLATIONS[currentLanguage].unlocked : TRANSLATIONS[currentLanguage].locked}</span>
             </div>
             <div class="prize-img-box">
               <img
                 src="${prize.img}"
                 onerror="this.onerror=null;this.src='${prize.fallbackImg}';"
-                alt="${prize.name}"
+                alt="${localized.name}"
               />
             </div>
             <div class="prize-info">
               <div>
                 <div class="prize-title-row">
-                  <h4>${prize.name}</h4>
-                  <span class="prize-qty">${prize.qty}</span>
+                  <h4>${localized.name}</h4>
+                  <span class="prize-qty">${localized.qty}</span>
                 </div>
-                <div class="prize-value">${prize.value}</div>
+                <div class="prize-value">${localized.value}</div>
               </div>
-              <p class="prize-desc">${prize.desc}</p>
+              <p class="prize-desc">${localized.desc}</p>
             </div>
           </div>
+        `;
+      }).join("");
+    }
+
+    function renderCarouselTrack() {
+      const track = document.getElementById("carousel-track");
+      if (!track) return;
+
+      track.innerHTML = CAMPAIGN_CONFIG.artworks.map((art, idx) => {
+        const localized = ARTWORK_I18N[idx];
+        const title = currentLanguage === "en" ? localized.enTitle : localized.zhTitle;
+        const desc = currentLanguage === "en" ? localized.enDesc : localized.zhDesc;
+
+        return `
+          <article class="art-card">
+            <img
+              src="${art.img}"
+              onerror="this.onerror=null;this.src='${art.fallbackImg}';"
+              alt="${TRANSLATIONS[currentLanguage].carouselArtAlt} ${idx + 1}：${title.replace(/<br>/g, " ")}"
+            />
+            <div class="art-caption">
+              <h4>${title}</h4>
+              ${idx === 0 && desc ? `<p>${desc}</p>` : ""}
+            </div>
+          </article>
         `;
       }).join("");
     }
@@ -897,19 +1138,7 @@
 
       if (!track || !Array.isArray(CAMPAIGN_CONFIG.artworks)) return;
 
-      track.innerHTML = CAMPAIGN_CONFIG.artworks.map((art, idx) => `
-        <article class="art-card">
-          <img
-            src="${art.img}"
-            onerror="this.onerror=null;this.src='${art.fallbackImg}';"
-            alt="梅花國小繪畫作品 ${idx + 1}：${art.title}"
-          />
-          <div class="art-caption">
-            <h4>${art.title}</h4>
-            ${idx === 0 && art.desc ? `<p>${art.desc}</p>` : ""}
-          </div>
-        </article>
-      `).join("");
+      renderCarouselTrack();
 
       let currentIndex = 0;
 
@@ -942,7 +1171,7 @@
           <button
             type="button"
             class="carousel-dot ${i === currentIndex ? "active" : ""}"
-            aria-label="第 ${i + 1} 組作品"
+            aria-label="${currentLanguage === "en" ? `${TRANSLATIONS.en.dotLabel} ${i + 1}` : `${TRANSLATIONS.zh.dotLabel} ${i + 1} ${TRANSLATIONS.zh.dotSuffix}`}"
             data-index="${i}"
           ></button>
         `).join("");
@@ -971,6 +1200,9 @@
 
     // 初始化執行
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("lang-zh").addEventListener("click", () => applyLanguage("zh"));
+      document.getElementById("lang-en").addEventListener("click", () => applyLanguage("en"));
+      applyLanguage(currentLanguage);
       checkCampaignExpiration();
       renderStats();
       renderPrizes();
