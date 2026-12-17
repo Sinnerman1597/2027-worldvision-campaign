@@ -285,6 +285,7 @@
     }
     .track-card.walk .track-tag { background: var(--secondary); }
     .track-card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+    .track-card > p { margin-bottom: 1em; }
     .track-list { padding-left: 20px; }
     .track-list li { margin-bottom: 10px; font-size: 0.95rem; }
 
@@ -880,7 +881,7 @@
       },
       3: {
         en: { name: "InBlooom x Maktar Pocket Fast Charger Gift Set", qty: "X 3 Winners", value: "Value: NT$1,690", desc: "InBlooom's locally inspired design promotes environmental protection and social good, helping community mothers develop sustainable livelihoods." },
-        zh: { name: "印花樂 X Maktar 聯名口袋快充禮盒組", qty: "X 3名", value: "價值 1,690 元", desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。<span style='color: #C00000;'>內含66W充電器與配件，可三孔同時快充。</span>"}
+        zh: { name: "印花樂 X Maktar 聯名口袋快充禮盒組", qty: "X 3名", value: "價值 1,690 元", desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。內含66W充電器與配件，可三孔同時快充。"}
       }
     };
 
@@ -910,8 +911,8 @@
     const CAMPAIGN_CONFIG = {
       endDate: "2027-01-08T23:59:59", // 活動截止時間：2027/1/8 (五)
       stats: {
-        totalDonation: 90000,             // 累積捐款金額
-        totalKm: 35000,                   // 累積健走公里數（每 1 公里公司捐 NT$ 1）
+        totalDonation: 0,             // 累積捐款金額
+        totalKm: 0,                   // 累積健走公里數（每 1 公里公司捐 NT$ 1）
         donationTarget: 80000,
         kmTarget: 30000
       },
@@ -944,7 +945,7 @@
           name: "印花樂 X Maktar 聯名口袋快充禮盒組",
           qty: "X 3名",
           value: "價值 1,690 元",
-          desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。<span style='color: #C00000;'>內含66W充電器與配件，可三孔同時快充。</span>",
+          desc: "印花樂透過在地設計傳遞環境保護與社會共好的理念，讓有自立需求的社區媽媽們培養一技之長。內含66W充電器與配件，可三孔同時快充。",
           // 請將印花樂聯名禮盒圖片放入 ./assets/prize-3.png
           img: "./assets/prize-3.png",
           fallbackImg: "https://placehold.co/300x200/ffe4e6/9f1239?text=%E5%8D%B0%E8%8A%B1%E6%A8%82%C3%97Maktar%E7%A6%AE%E7%9B%92"
