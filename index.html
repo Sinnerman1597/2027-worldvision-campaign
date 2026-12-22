@@ -214,6 +214,11 @@
       font-size: 0.82rem;
       text-align: right;
     }
+    .progress-total {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: right;
+    }
 
     /* ==========================================================================
        4. 總經理勉勵影片區 (Responsive 16:9 Embed)
@@ -606,12 +611,13 @@
   <div class="container">
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label" data-i18n="donationLabel">有錢出錢｜捐款贊助世界展望會助學紅包・累計金額</div>
+        <div class="stat-label" data-i18n="donationLabel">有錢出錢｜同仁捐款・累計金額</div>
         <div class="stat-value">NT$ <span id="stat-donation">0</span></div>
         <div class="progress-track" id="donation-progress" role="progressbar" aria-label="有錢出錢捐款進度" data-i18n-aria="donationProgress" aria-valuemin="0" aria-valuemax="80000">
           <div class="progress-fill" id="donation-progress-fill"></div>
           <span class="progress-marker" id="donation-progress-marker" aria-hidden="true"></span>
         </div>
+        <div class="progress-total"><span data-i18n="companyMatchLabel">目前公司加碼：</span>NT$ <span id="stat-company-match-donation">0</span></div>
         <div class="progress-target" data-i18n="donationTarget">目標：NT$ 80,000</div>
       </div>
       <div class="stat-card blue">
@@ -656,7 +662,7 @@
           <p data-i18n-html="trackOneItem1">邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。</p>
           <ul class="track-list">
             <li data-i18n-html="trackOneItem2"><span style="font-weight: 800 !important; color: #C00000;">愛心加碼日：</span>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！</li>
-            <li data-i18n-html="trackOneItem3"><span style="font-weight: 800 !important; color: #C00000;">捐款抽好禮：</span>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。</li>
+            <li data-i18n-html="trackOneItem3"><span style="font-weight: 800 !important; color: #C00000;">捐款抽好禮：</span>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），同仁累積捐款達下列門檻時，解鎖愛心好禮。</li>
             <li data-i18n-html="trackOneItem4">合法報稅收據：台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。</li>
             <li data-i18n-html="trackOneItem5">捐款管道：請與趙睿濬Jimmy(分機2111)聯繫。</li>
           </ul>
@@ -683,7 +689,7 @@
   <section id="prizes">
     <div class="container">
       <h2 class="section-title" data-i18n="prizeTitle">階段解鎖抽獎獎品</h2>
-      <p class="section-subtitle" data-i18n="prizeSubtitle">全廠累積總捐款金額達標即刻解鎖該階段好禮</p>
+      <p class="section-subtitle" data-i18n="prizeSubtitle">同仁累積捐款達標，即刻解鎖該階段好禮</p>
 
       <div class="prizes-grid" id="prizes-grid">
         <!-- 由 JS 動態渲染獎品卡片 -->
@@ -744,7 +750,8 @@
         heroDate: "活動期間：2026/12/21 (一) – 2027/01/08 (五)",
         activeStatus: "活動進行中", endedStatus: "活動已結束（感謝全體同仁熱情參與）",
         donateCta: "立即參與捐款（有錢出錢）", walkCta: "登錄健走里程（有力出力）",
-        donationLabel: "有錢出錢｜捐款贊助世界展望會助學紅包・累計金額",
+        donationLabel: "有錢出錢｜同仁捐款・累計金額",
+        companyMatchLabel: "目前公司加碼：",
         donationTarget: "目標：NT$ 80,000", walkLabel: "有力出力｜體會學童上學艱辛 公司幫你捐・累計里程",
         walkTarget: "目標：30,000 公里",
         donationProgress: "有錢出錢捐款進度", walkProgress: "有力出力健走里程進度",
@@ -754,7 +761,7 @@
         trackOneTag: "機制一｜有錢出錢", trackOneTitle: "愛心捐款抽好禮",
         trackOneItem1: "邀請全體員工及供應商/承攬商自由樂捐，捐款金額不限。",
         trackOneItem2: "<span style=\"font-weight: 800 !important; color: #C00000;\">愛心加碼日：</span>每週二公司幫你把愛心放大，當日募得捐款<strong>公司將 1:1 捐出同等金額</strong>，每週最高加碼10,000元！",
-        trackOneItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">捐款抽好禮：</span>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），全員累積捐款達下列門檻時，解鎖愛心好禮。",
+        trackOneItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">捐款抽好禮：</span>單筆捐款每滿<strong>500</strong>元，可獲得<strong>1 張抽獎券</strong>（滿1,000元獲 2張，以此類推），同仁累積捐款達下列門檻時，解鎖愛心好禮。",
         trackOneItem4: "合法報稅收據：台灣世界展望會將開立正式捐款收據，可供個人年度綜合所得稅申報使用。",
         trackOneItem5: "捐款管道：請與趙睿濬Jimmy(分機2111)聯繫。",
         trackTwoTag: "機制二｜有力出力", trackTwoTitle: "公益健走挑戰",
@@ -763,7 +770,7 @@
         trackTwoItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">健走抽好禮：</span>活動期間個人累積里程每達<strong>90、110、130、140、150公里</strong>，各可獲得1張抽獎券，最高獲得5張。請攜帶手機找趙睿濬進行里程檢核，確認符合資格後，即可領取對應抽獎券。",
         trackTwoItem4: "登錄方式：使用手機內建健康資訊或運動app「Strava」，每週五回傳當週步行+跑步距離里程截圖，email或teams回傳予趙睿濬：Jimmy_Zhao@gptc.com.tw。",
         manualItem: "APP 操作手冊：<a href=\"./assets/操作手冊.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">點擊查看操作手冊</a>",
-        prizeTitle: "階段解鎖抽獎獎品", prizeSubtitle: "全廠累積總捐款金額達標即刻解鎖該階段好禮",
+        prizeTitle: "階段解鎖抽獎獎品", prizeSubtitle: "同仁累積捐款達標，即刻解鎖該階段好禮",
         achievementTitle: "過去一年度愛心成果｜梅花國小繪畫專班",
         achievementSubtitle: "去年弘塑募得的金額用於新竹縣尖石鄉梅花國小，幫助孩子參與課後藝術課程，讓偏鄉孩子的藝術天賦得以綻放。孩子這一年的作品，現正於弘塑總公司4樓展出，邀請大家一起欣賞！",
         carouselWrapper: "梅花國小繪畫作品輪播牆", carouselPrev: "上一張", carouselNext: "下一張", carouselDots: "輪播分頁",
@@ -787,7 +794,8 @@
         heroDate: "Campaign Period: Dec. 21, 2026 (Mon) – Jan. 8, 2027 (Fri)",
         activeStatus: "Campaign in Progress", endedStatus: "Campaign Ended (Thank you for your enthusiastic participation)",
         donateCta: "Make a Donation", walkCta: "Log Your Walking Mileage",
-        donationLabel: "Make a donation to support World Vision Taiwan's Education Assistance Program · Total Donations :",
+        donationLabel: "Employee donations to support World Vision Taiwan's Education Assistance Program · Total Donations:",
+        companyMatchLabel: "Current company match: ",
         donationTarget: "Target: NT$ 80,000", walkLabel: "Let the company turn your steps into donations for children in need · Total Distance :",
         walkTarget: "Target: 30,000 km",
         donationProgress: "Total Donation Progress", walkProgress: "Total Walking Distance",
@@ -797,7 +805,7 @@
         trackOneTag: "Way 1 | Make a Donation", trackOneTitle: "Donate with Love, Enjoy a Little Surprise",
         trackOneItem1: "All employees, suppliers, and contractors are welcome to participate through voluntary donations. There is no minimum or maximum donation amount.",
         trackOneItem2: "<span style=\"font-weight: 800 !important; color: #C00000;\">Donation Matching Tuesdays:</span> Every Tuesday, the company will match the total donations received that day on a <strong>1:1 basis</strong>, up to NT$10,000 per week!",
-        trackOneItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">Donation Raffle:</span> For every <strong>NT$500</strong> donated in a single transaction, donors will receive <strong>1 raffle ticket</strong> (2 tickets for NT$1,000 and so on). Prizes will be unlocked as the company's total donations reach the specified milestones.",
+        trackOneItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">Donation Raffle:</span> For every <strong>NT$500</strong> donated in a single transaction, donors will receive <strong>1 raffle ticket</strong> (2 tickets for NT$1,000 and so on). Prizes will be unlocked when employee donations reach the specified milestones.",
         trackOneItem4: "Official Donation Receipt: World Vision Taiwan will issue official donation receipts that can be used for individual income tax filing.",
         trackOneItem5: "Donation inquiries: Please contact Jimmy Zhao (Ext. 2111).",
         trackTwoTag: "Way 2 | Log Your Walking Mileage", trackTwoTitle: "Charity Walking Challenge",
@@ -806,7 +814,7 @@
         trackTwoItem3: "<span style=\"font-weight: 800 !important; color: #C00000;\">Walking Raffle:</span> During the campaign period, participants will earn one raffle entry upon reaching each accumulated walking distance milestone of <strong>90, 110, 130, 140, and 150 km</strong>, for a maximum of five entries. Please bring your mobile phone to Jimmy Zhao for mileage verification. Once your eligibility has been confirmed, you will receive the corresponding raffle entries.",
         trackTwoItem4: "How to Submit Your Mileage: Use the STRAVA app or your phone's built-in health tracking app to record your walking and running distance. Every Friday, send a screenshot of your total walking and running distance for that week to Jimmy Zhao via email or Microsoft Teams: Jimmy_Zhao@gptc.com.tw.",
         manualItem: "APP User Guide:<a href=\"./assets/操作手冊.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Click here to view the user guide</a>",
-        prizeTitle: "Stage-Unlocked Raffle Prizes", prizeSubtitle: "Special prizes will be unlocked as the company's total donations reach each milestone.",
+        prizeTitle: "Stage-Unlocked Raffle Prizes", prizeSubtitle: "Special prizes will be unlocked when employee donations reach each milestone.",
         achievementTitle: "Last Year's Impact | Meihua Elementary School Art Program",
         achievementSubtitle: "Last year, funds raised through GPTC's charity campaign supported Meihua Elementary School in Jianshi Township, Hsinchu County, providing children with opportunities to participate in after-school art classes and develop their artistic talents. A collection of the children's artwork created over the past year is now on display on the 4th floor of GPTC's headquarters. Everyone is welcome to visit and enjoy their creative work!",
         carouselWrapper: "Meihua Elementary School Artwork Gallery", carouselPrev: "Previous", carouselNext: "Next", carouselDots: "Artwork Gallery Navigation",
@@ -909,12 +917,13 @@
 
     /**
      * [設定區] 更新活動數據時，修改 stats 內的累積數字，
-     * 獎品會依 totalDonation 是否達到 threshold 門檻解鎖。
+     * 更新同仁捐款與公司加碼金額。
      */
     const CAMPAIGN_CONFIG = {
       endDate: "2027-01-08T23:59:59", // 活動截止時間：2027/1/8 (五)
       stats: {
-        totalDonation: 2500,             // 累積捐款金額
+        employeeDonation: 12000,      // 同仁累積捐款金額
+        companyMatchDonation: 10000,    // 公司加碼金額
         totalKm: 0,                   // 累積健走公里數（每 1 公里公司捐 NT$ 1）
         donationTarget: 80000,
         kmTarget: 30000
@@ -1068,18 +1077,19 @@
 
     // 2. 渲染統計數據
     function renderStats() {
-      const { totalDonation, totalKm, donationTarget, kmTarget } = CAMPAIGN_CONFIG.stats;
-      const donationProgress = Math.min(100, (totalDonation / donationTarget) * 100);
+      const { employeeDonation, companyMatchDonation, totalKm, donationTarget, kmTarget } = CAMPAIGN_CONFIG.stats;
+      const donationProgress = Math.min(100, (employeeDonation / donationTarget) * 100);
       const kmProgress = Math.min(100, (totalKm / kmTarget) * 100);
 
-      document.getElementById("stat-donation").textContent = totalDonation.toLocaleString();
+      document.getElementById("stat-donation").textContent = employeeDonation.toLocaleString();
+      document.getElementById("stat-company-match-donation").textContent = companyMatchDonation.toLocaleString();
       document.getElementById("stat-km").textContent = totalKm.toLocaleString();
       document.getElementById("donation-progress-fill").style.width = `${donationProgress}%`;
       document.getElementById("donation-progress-marker").style.left = `${donationProgress}%`;
       const donationProgressBar = document.getElementById("donation-progress");
       donationProgressBar.setAttribute("aria-valuemax", donationTarget);
-      donationProgressBar.setAttribute("aria-valuenow", Math.min(totalDonation, donationTarget));
-      donationProgressBar.setAttribute("aria-valuetext", `NT$ ${totalDonation.toLocaleString()} / NT$ ${donationTarget.toLocaleString()}`);
+      donationProgressBar.setAttribute("aria-valuenow", Math.min(employeeDonation, donationTarget));
+      donationProgressBar.setAttribute("aria-valuetext", `NT$ ${employeeDonation.toLocaleString()} / NT$ ${donationTarget.toLocaleString()}`);
       const kmProgressBar = document.getElementById("km-progress");
       kmProgressBar.setAttribute("aria-valuemax", kmTarget);
       kmProgressBar.setAttribute("aria-valuenow", Math.min(totalKm, kmTarget));
@@ -1088,13 +1098,13 @@
       document.getElementById("km-progress-marker").style.left = `${kmProgress}%`;
     }
 
-    // 3. 渲染抽獎獎品卡片（依據 totalDonation 是否達 threshold 解鎖）
+    // 3. 渲染抽獎獎品卡片（依同仁捐款額解鎖）
     function renderPrizes() {
       const grid = document.getElementById("prizes-grid");
-      const currentTotal = CAMPAIGN_CONFIG.stats.totalDonation;
+      const { employeeDonation } = CAMPAIGN_CONFIG.stats;
 
       grid.innerHTML = CAMPAIGN_CONFIG.prizes.map(prize => {
-        const isUnlocked = currentTotal >= prize.threshold;
+        const isUnlocked = employeeDonation >= prize.threshold;
         const localized = PRIZE_I18N[prize.tier][currentLanguage];
 
         return `
